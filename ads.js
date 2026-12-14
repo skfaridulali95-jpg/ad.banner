@@ -29,7 +29,7 @@ window.adSlides = [
   {
     status: "চালু",
     click: "বন্ধ",
-    imgUrl: "https://raw.githubusercontent.com/skfaridulali95-jpg/ad.banner/main/ad4.png",
+    imgUrl: "https://raw.githubusercontent.com/skfaridulali95-jpg/ad.banner/main/1797253706334.png",
     link: "",
     external: false,
     alt: "অ্যাড ব্যানার ৪"
