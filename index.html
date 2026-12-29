@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head><meta name="google-site-verification" content="joU7OVOL1SlrSgN6u8Vg1WH1-ZNYj9_Ch3vYkiL2Sa8" />
+  <meta name="theme-color" content="#0f766e">
+<link rel="canonical" href="https://skfaridulali95-jpg.github.io/ad.banner/">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+<link rel="manifest" href="./manifest.json">
+  
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>পূর্ব মেদিনীপুর হেলথ ও সেবা | Purba Medinipur Doctor List, Chamber, Lab &amp; Ambulance</title>
@@ -2175,6 +2182,39 @@
   </script>
   
   <script src="https://skfaridulali95-jpg.github.io/ad.banner/ads.js?v=8" onload="if(window.initAdBannerSystem) window.initAdBannerSystem();" onerror="if(window.initAdBannerSystem) window.initAdBannerSystem();"></script>
+  <button id="installAppBtn" style="display:none;position:fixed;right:16px;bottom:16px;z-index:9999;padding:12px 16px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-weight:600;cursor:pointer;">
+  Install Web App
+</button>
+
+<script>
+  (function () {
+    let deferredPrompt = null;
+    const installBtn = document.getElementById("installAppBtn");
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+      if (installBtn) installBtn.style.display = "block";
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtn.style.display = "none";
+      });
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  })();
+</script>
+  
 
 
 </body>
