@@ -2182,40 +2182,9 @@
   </script>
   
   <script src="https://skfaridulali95-jpg.github.io/ad.banner/ads.js?v=8" onload="if(window.initAdBannerSystem) window.initAdBannerSystem();" onerror="if(window.initAdBannerSystem) window.initAdBannerSystem();"></script>
-  <button id="installAppBtn" style="display:none;position:fixed;right:16px;bottom:16px;z-index:9999;padding:12px 16px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-weight:600;cursor:pointer;">
-  Install Web App
-</button>
-
-<script>
-  (function () {
-    let deferredPrompt = null;
-    const installBtn = document.getElementById("installAppBtn");
-
-    window.addEventListener("beforeinstallprompt", (event) => {
-      event.preventDefault();
-      deferredPrompt = event;
-      if (installBtn) installBtn.style.display = "block";
-    });
-
-    if (installBtn) {
-      installBtn.addEventListener("click", async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        installBtn.style.display = "none";
-      });
-    }
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
-  })();
-</script>
+ 
+  <div id="pwaGlassCard" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:9998;align-items:center;gap:10px;padding:12px;border-radius:18px;background:rgba(241,245,249,.9);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.75);box-shadow:0 14px 30px rgba(15,23,42,.22)"><img src="./icon-192.png" alt="App" style="width:42px;height:42px;border-radius:11px;object-fit:cover;background:#fff;padding:3px;flex-shrink:0"><div style="flex:1;color:#0f172a;font-size:13px;font-weight:600;line-height:1.35">পূর্ব মেদিনীপুর হেলথ সেবা অ্যাপটি ইনস্টল করুন</div><button type="button" id="installBtn" style="border:none;border-radius:999px;padding:9px 15px;background:linear-gradient(135deg,#0d9488,#0f766e);color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer">ইনস্টল করুন</button><button type="button" id="closePwaCard" style="border:none;background:none;color:#475569;font-size:16px;padding:4px 6px;cursor:pointer">✕</button></div><script>(function(){let p=null;const c=document.getElementById("pwaGlassCard"),b=document.getElementById("installBtn"),x=document.getElementById("closePwaCard");window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();p=e;if(c)c.style.display="flex"});if(b)b.addEventListener("click",async()=>{if(!p)return;p.prompt();await p.userChoice;p=null;if(c)c.style.display="none"});if(x&&c)x.addEventListener("click",()=>{c.style.display="none"})})();if("serviceWorker"in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").catch(()=>{})})}</script>
   
-
 
 </body>
 </html>
